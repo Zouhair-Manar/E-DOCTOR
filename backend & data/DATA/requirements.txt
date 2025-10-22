@@ -1,0 +1,7 @@
+flask
+deep_translator
+pandas
+scikit-learn
+joblib
+flask-cors
+

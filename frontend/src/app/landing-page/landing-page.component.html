@@ -1,0 +1,104 @@
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+</head>
+<body>
+<!-- Header -->
+<header class="header">
+  <nav class="nav">
+    <div class="logo">
+      <div class="logo-icon">🤖</div>
+      <span class="logo-text">DiagSanté</span>
+    </div>
+    <div class="nav-buttons">
+      <a [routerLink]="['/login']" class="btn-nav btn-login">Se connecter</a>
+      <a [routerLink]="['/register']" class="btn-nav btn-signup">S'inscrire</a>
+    </div>
+  </nav>
+</header>
+
+<!-- Hero Section -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-text">
+      <h1 class="hero-title">Votre Santé, Notre Intelligence</h1>
+      <p class="hero-subtitle">L'Assistant Médical du Futur</p>
+      <p class="hero-description">
+        DiagSanté révolutionne votre suivi médical grâce à l'intelligence artificielle.
+        Obtenez des diagnostics préliminaires instantanés, suivez vos symptômes et
+        bénéficiez de conseils personnalisés 24h/24.
+      </p>
+      <div class="hero-buttons">
+        <a  [routerLink]="['/register']" class="btn-primary btn-register">Commencer Gratuitement</a>
+        <a [routerLink]="['/login']" class="btn-primary btn-connect">Se Connecter</a>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="medical-illustration">
+        <div class="main-robot">
+          <div class="robot-head">
+            <div class="medical-hat"></div>
+            <div class="robot-eyes">
+              <div class="eye"></div>
+              <div class="eye"></div>
+            </div>
+            <div class="robot-smile"></div>
+          </div>
+          <div class="robot-screen">
+            <div class="screen-line"></div>
+          </div>
+        </div>
+
+        <div class="floating-elements">
+          <div class="floating-icon icon-1">🏥</div>
+          <div class="floating-icon icon-2">💊</div>
+          <div class="floating-icon icon-3">❤️</div>
+          <div class="floating-icon icon-4">🩺</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Features Section -->
+<section class="features">
+  <div class="features-container">
+    <h2 class="features-title">Pourquoi Choisir DiagSanté ?</h2>
+    <p class="features-subtitle">
+      Une plateforme complète qui combine technologie de pointe et expertise médicale
+      pour vous offrir le meilleur suivi de santé.
+    </p>
+
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">🔬</div>
+        <h3 class="feature-title">Diagnostic IA</h3>
+        <p class="feature-description">
+          Notre intelligence artificielle analyse vos symptômes et vous fournit
+          des diagnostics préliminaires fiables en quelques secondes.
+        </p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">📱</div>
+        <h3 class="feature-title">Suivi Personnel</h3>
+        <p class="feature-description">
+          Suivez votre état de santé au quotidien avec des outils personnalisés
+          et des rappels intelligents pour vos médicaments.
+        </p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">👨‍⚕️</div>
+        <h3 class="feature-title">Experts Disponibles</h3>
+        <p class="feature-description">
+          Consultez des professionnels de santé qualifiés directement via
+          notre plateforme sécurisée, 24h/24 et 7j/7.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+</body>

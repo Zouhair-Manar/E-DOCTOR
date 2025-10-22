@@ -1,0 +1,120 @@
+# =========================================
+# 🌐 ANGULAR
+# =========================================
+/node_modules/
+/dist/
+/.angular/
+/coverage/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+package-lock.json
+
+# =========================================
+# ☕ SPRING BOOT (Java / Maven / Gradle)
+# =========================================
+/target/
+/build/
+/out/
+/logs/
+*.log
+*.class
+*.jar
+*.war
+*.ear
+
+# IntelliJ IDEA
+/.idea/
+/*.iml
+/.vscode/
+
+# =========================================
+# 🐍 PYTHON + MACHINE LEARNING
+# =========================================
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.db
+*.sqlite3
+*.egg-info/
+*.eggs/
+.Python
+.env
+.venv
+env/
+venv/
+ENV/
+.ipynb_checkpoints/
+*.pickle
+*.pkl
+*.h5
+*.joblib
+
+# =========================================
+# 🐳 DOCKER
+# =========================================
+/docker-compose.override.yml
+*.pid
+*.seed
+*.bak
+*.swp
+*.tmp
+
+# =========================================
+# 🧠 BIG DATA (Hadoop / Flume)
+# =========================================
+/hadoop_data/
+/flume_logs/
+/tmp/
+/data/
+/derby.log
+
+# =========================================
+# 🧑‍💻 IDEs (IntelliJ, WebStorm, VS Code)
+# =========================================
+.idea/
+*.iml
+.vscode/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+*.orig
+
+# =========================================
+# 🧱 SYSTEM FILES
+# =========================================
+.DS_Store
+Thumbs.db
+ehthumbs.db
+desktop.ini
+*.bak
+*.tmp
+*.old
+
+# =========================================
+# 🔒 SECURITY & ENVIRONMENT FILES
+# =========================================
+.env
+*.key
+*.pem
+*.crt
+*.csr
+*.secret
+*.json
+/secrets/
+/config/*.yml
+/config/*.json
+
+# =========================================
+# 📦 MISC
+# =========================================
+*.zip
+*.tar
+*.tar.gz
+*.rar
+*.7z
+*.bak
+*.old

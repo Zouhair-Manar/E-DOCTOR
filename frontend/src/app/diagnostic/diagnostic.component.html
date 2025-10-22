@@ -1,0 +1,85 @@
+<div class="diagnosis-container">
+  <!-- Header -->
+  <div class="header">
+    <div class="logo-section">
+      <div class="robot-icon">🤖</div>
+      <span class="logo-text">DiagSanté</span>
+    </div>
+    <div class="nav-buttons">
+      <button class="btn-nav btn-diagnostic">Mon diagnostic</button>
+      <button class="btn-nav btn-disconnect" (click)="disconnect()">Déconnexion</button>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main-content">
+    <div class="form-container" *ngIf="!diagnosisResult">
+      <h2 class="form-title">Entrez vos symptômes:</h2>
+
+      <form [formGroup]="symptomForm" (ngSubmit)="onSubmit()">
+        <div class="form-group">
+              <textarea
+                class="symptom-input"
+                formControlName="symptoms"
+                placeholder="Décrivez vos symptômes en détail (ex: mal de tête, fièvre, fatigue...)"
+                rows="8">
+              </textarea>
+          <div class="error-message" *ngIf="symptomForm.get('symptoms')?.errors?.['required'] && symptomForm.get('symptoms')?.touched">
+            Veuillez décrire vos symptômes
+          </div>
+        </div>
+
+        <button
+          type="submit"
+          class="btn-submit"
+          [disabled]="symptomForm.invalid || isLoading"
+          [class.loading]="isLoading">
+          <span *ngIf="!isLoading">Envoyer</span>
+          <span *ngIf="isLoading" class="loading-text">
+                <span class="spinner"></span>
+                Analyse en cours...
+              </span>
+        </button>
+      </form>
+    </div>
+
+    <!-- Diagnosis Result -->
+    <!-- Diagnosis Result -->
+    <div class="diagnosis-result" *ngIf="diagnosisResult">
+      <div class="result-header">
+        <h2 class="result-title">Résultat du Diagnostic</h2>
+        <button class="btn-new-diagnosis" (click)="newDiagnosis()">
+          Nouveau diagnostic
+        </button>
+      </div>
+
+      <div class="result-card">
+        <div class="condition-header">
+
+          <div class="condition-info">
+            <h3 class="condition-name">{{ diagnosisResult.maladie_predite }}</h3>
+          </div>
+        </div>
+
+        <div class="recommendations" *ngIf="diagnosisResult.precautions?.length">
+          <h4>Recommandations</h4>
+          <ul class="recommendation-list">
+            <li *ngFor="let recommendation of diagnosisResult.precautions">
+              {{ recommendation }}
+            </li>
+          </ul>
+        </div>
+
+        <div class="disclaimer">
+          <div class="disclaimer-icon">⚠️</div>
+          <p>
+            <strong>Avertissement:</strong> Ce diagnostic est généré par IA et ne remplace pas l'avis d'un professionnel de santé.
+            Consultez votre médecin pour un diagnostic médical complet.
+          </p>
+        </div>
+      </div>
+    </div>
+
+
+  </div>
+  </div>

@@ -1,0 +1,84 @@
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <div class="logo-section">
+      <div class="robot-icon"></div>
+      <span class="logo-text">DiagSanté</span>
+    </div>
+    <div style="width: 60px;"></div> <!-- Spacer for centering -->
+  </div>
+  <div class="form-container">
+    <div *ngIf="errorMessage" class="error">{{ errorMessage }}</div>
+    <div *ngIf="successMessage" class="error">{{ successMessage}}</div>
+
+
+    <form #form="ngForm" (ngSubmit)="onSubmit(form)">
+      <div class="form-group">
+        <label class="form-label">Nom :</label>
+        <input type="text" class="form-input" name="nom" [(ngModel)]="nom" required>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Prénom :</label>
+        <input type="text" class="form-input" name="prenom" [(ngModel)]="prenom" required>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Sexe :</label>
+          <select class="form-select" name="sexe" [(ngModel)]="sexe" required>
+            <option value="">Sélectionner</option>
+            <option value="homme">Homme</option>
+            <option value="femme">Femme</option>
+            <option value="autre">Autre</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Age :</label>
+          <input type="number" class="form-input" name="age" [(ngModel)]="age" min="0" max="120" required>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Région :</label>
+          <select class="form-select" name="region" [(ngModel)]="region" required>
+            <option value="">Sélectionner une région</option>
+            <option value="ile-de-france">Île-de-France</option>
+            <!-- autres options... -->
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Poids :</label>
+          <div class="input-unit">
+            <input type="number" class="form-input" name="poids" [(ngModel)]="poids" min="20" max="300" step="0.1" required>
+            <span class="unit-label">kg</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Email :</label>
+        <input type="email" class="form-input" name="email" [(ngModel)]="email" required>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Mot de Passe :</label>
+        <input type="password" class="form-input" name="password" [(ngModel)]="password" required>
+      </div>
+
+      <button type="submit" class="btn-confirm">Confirmer</button>
+    </form>
+  </div>
+
+
+
+</div>
+</body>

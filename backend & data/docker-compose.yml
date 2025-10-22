@@ -1,0 +1,70 @@
+
+
+services:
+  spring-backend:
+    build: ./Backend
+    container_name: spring-backend
+    ports:
+      - "8080:8080"
+#    volumes:
+#      - ./DOCKER/flume:/app/logs  # Monte le dossier DOCKER/flume dans le conteneur
+    networks:
+      - edoc-net
+    depends_on:
+      - flume
+  flask-api:
+    build: ./DATA
+    container_name: flask-api
+    ports:
+      - "5000:5000"
+    networks:
+      - edoc-net
+
+  flume:
+    build: ./DOCKER/flume
+#    image: bde2020/flume
+    container_name: flume-agent
+    ports:
+      - "41414:41414"
+    volumes:
+      - ./DOCKER/flume/conf:/config
+    command: /app/bin/flume-ng agent --conf /config --conf-file /config/flume.conf --name agent -Dflume.root.logger=DEBUG,console
+    networks:
+      - edoc-net
+    depends_on:
+      - namenode
+
+  namenode:
+    image: bde2020/hadoop-namenode:2.0.0-hadoop3.2.1-java8
+    container_name: namenode
+    environment:
+      - CLUSTER_NAME=e-doctor
+    ports:
+      - "9870:9870"
+      - "9000:9000"
+    volumes:
+      - hadoop_namenode:/hadoop/dfs/name
+
+    networks:
+      - edoc-net
+
+  datanode:
+    image: bde2020/hadoop-datanode:2.0.0-hadoop3.2.1-java8
+    container_name: datanode
+    environment:
+      - CLUSTER_NAME=e-doctor
+      - CORE_CONF_fs_defaultFS=hdfs://namenode:8020
+    volumes:
+      - hadoop_datanode:/hadoop/dfs/data
+    depends_on:
+      - namenode
+    networks:
+      - edoc-net
+
+networks:
+  edoc-net:
+    driver: bridge
+
+volumes:
+  hadoop_namenode:
+  hadoop_datanode:
